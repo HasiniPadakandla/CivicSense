@@ -1,13 +1,19 @@
 import { defineConfig, devices } from '@playwright/test'
 import { resolve } from 'node:path'
 
+const port = Number(process.env.CIVICSENSE_TEST_PORT ?? '8000')
+if (!Number.isInteger(port) || port < 1024 || port > 65535) {
+  throw new Error('CIVICSENSE_TEST_PORT must be a port from 1024 to 65535.')
+}
+const origin = `http://127.0.0.1:${port}`
+
 export default defineConfig({
   testDir: './tests',
   fullyParallel: false,
   workers: 1,
   timeout: 90000,
   expect: { timeout: 18000 },
-  use: { baseURL: 'http://127.0.0.1:8000', trace: 'retain-on-failure' },
+  use: { baseURL: origin, trace: 'retain-on-failure' },
   projects: [
     {
       name: 'desktop',
@@ -27,9 +33,9 @@ export default defineConfig({
       command:
         '"' +
         (process.env.CIVICSENSE_PYTHON || 'python') +
-        '" -m uvicorn app.main:app --port 8000',
+        `" -m uvicorn app.main:app --port ${port}`,
       cwd: resolve('../backend'),
-      url: 'http://127.0.0.1:8000/api/config',
+      url: `${origin}/api/config`,
       env: {
         DEMO_MODE: 'true',
         DEMO_REVIEWER: 'true',
