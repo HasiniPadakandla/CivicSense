@@ -1,0 +1,17 @@
+.env
+.env.local
+/.venv*/
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+*.tsbuildinfo
+*.db
+.data/
+playwright-report/
+test-results/
+
+/ml/models/*
+!/ml/models/civic-mobilenet.pt
+!/ml/models/civic-mobilenet.json
+/ml/datasets/local/

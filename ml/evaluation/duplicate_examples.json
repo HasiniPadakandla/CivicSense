@@ -1,0 +1,98 @@
+[
+  {
+    "description": "Large pothole near the school gate",
+    "candidate": "Broken road with a deep pothole by the school entrance",
+    "distance_m": 13,
+    "age_days": 5,
+    "same_category": true,
+    "duplicate": true
+  },
+  {
+    "description": "Garbage bags overflowing beside market bin",
+    "candidate": "Waste spilling from the market garbage container",
+    "distance_m": 11,
+    "age_days": 7,
+    "same_category": true,
+    "duplicate": true
+  },
+  {
+    "description": "Streetlight out by the library entrance",
+    "candidate": "Library gate lamp is not working at night",
+    "distance_m": 10,
+    "age_days": 13,
+    "same_category": true,
+    "duplicate": true
+  },
+  {
+    "description": "Water gushing from the pipe by the depot",
+    "candidate": "The pipe outside the depot is leaking heavily",
+    "distance_m": 20,
+    "age_days": 4,
+    "same_category": true,
+    "duplicate": true
+  },
+  {
+    "description": "स्कूल के मुख्य द्वार के पास सड़क में गड्ढा",
+    "candidate": "Pothole in the road at the entrance to the school",
+    "distance_m": 7,
+    "age_days": 3,
+    "same_category": true,
+    "duplicate": true
+  },
+  {
+    "description": "సంత దగ్గర చెత్త కుప్ప",
+    "candidate": "Garbage piled near the market",
+    "distance_m": 14,
+    "age_days": 8,
+    "same_category": true,
+    "duplicate": true
+  },
+  {
+    "description": "Pothole near the school gate",
+    "candidate": "Pothole near the school gate",
+    "distance_m": 310,
+    "age_days": 5,
+    "same_category": true,
+    "duplicate": false
+  },
+  {
+    "description": "Water pouring from the stopcock",
+    "candidate": "Streetlight out by the same corner",
+    "distance_m": 5,
+    "age_days": 7,
+    "same_category": false,
+    "duplicate": false
+  },
+  {
+    "description": "Bulky waste behind the north school gate",
+    "candidate": "Overflowing waste at the school cafeteria",
+    "distance_m": 115,
+    "age_days": 30,
+    "same_category": true,
+    "duplicate": false
+  },
+  {
+    "description": "Broken road at the market bus stop",
+    "candidate": "Road cracked near the park entrance",
+    "distance_m": 105,
+    "age_days": 44,
+    "same_category": true,
+    "duplicate": false
+  },
+  {
+    "description": "Peninsula fountain overflowing near the main gallery",
+    "candidate": "Leaks below the library bathroom",
+    "distance_m": 75,
+    "age_days": 80,
+    "same_category": true,
+    "duplicate": false
+  },
+  {
+    "description": "Garbage flowing from open container",
+    "candidate": "Streetlight is off",
+    "distance_m": 19,
+    "age_days": 12,
+    "same_category": false,
+    "duplicate": false
+  }
+]

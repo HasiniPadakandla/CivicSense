@@ -1,0 +1,221 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "fictional road"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.375,
+            17.433
+          ],
+          [
+            78.374,
+            17.437
+          ],
+          [
+            78.3745,
+            17.441
+          ],
+          [
+            78.375,
+            17.447
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "fictional road"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.381,
+            17.434
+          ],
+          [
+            78.382,
+            17.439
+          ],
+          [
+            78.381,
+            17.443
+          ],
+          [
+            78.3815,
+            17.447
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "fictional road"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.386,
+            17.434
+          ],
+          [
+            78.3865,
+            17.437
+          ],
+          [
+            78.387,
+            17.442
+          ],
+          [
+            78.386,
+            17.447
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "fictional road"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.369,
+            17.436
+          ],
+          [
+            78.375,
+            17.4365
+          ],
+          [
+            78.381,
+            17.437
+          ],
+          [
+            78.391,
+            17.4368
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "fictional road"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.369,
+            17.4405
+          ],
+          [
+            78.375,
+            17.4405
+          ],
+          [
+            78.382,
+            17.4412
+          ],
+          [
+            78.391,
+            17.4408
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "fictional road"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.369,
+            17.4444
+          ],
+          [
+            78.375,
+            17.444
+          ],
+          [
+            78.381,
+            17.444
+          ],
+          [
+            78.391,
+            17.445
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "fictional road"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.375,
+            17.4365
+          ],
+          [
+            78.377,
+            17.439
+          ],
+          [
+            78.3785,
+            17.4411
+          ],
+          [
+            78.38,
+            17.4441
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "fictional road"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            78.382,
+            17.437
+          ],
+          [
+            78.384,
+            17.4395
+          ],
+          [
+            78.387,
+            17.441
+          ],
+          [
+            78.389,
+            17.4448
+          ]
+        ]
+      }
+    }
+  ]
+}

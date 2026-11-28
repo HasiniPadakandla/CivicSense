@@ -1,0 +1,66 @@
+{
+  "classes": [
+    "Garbage Accumulation",
+    "No supported issue",
+    "Road Damage"
+  ],
+  "counts": {
+    "train": 166,
+    "validation": 36,
+    "test": 36
+  },
+  "test_accuracy": 0.9444444444444444,
+  "classification_report": {
+    "Garbage Accumulation": {
+      "precision": 1.0,
+      "recall": 0.9166666666666666,
+      "f1-score": 0.9565217391304348,
+      "support": 12.0
+    },
+    "No supported issue": {
+      "precision": 1.0,
+      "recall": 0.9166666666666666,
+      "f1-score": 0.9565217391304348,
+      "support": 12.0
+    },
+    "Road Damage": {
+      "precision": 0.8571428571428571,
+      "recall": 1.0,
+      "f1-score": 0.9230769230769231,
+      "support": 12.0
+    },
+    "accuracy": 0.9444444444444444,
+    "macro avg": {
+      "precision": 0.9523809523809524,
+      "recall": 0.9444444444444443,
+      "f1-score": 0.9453734671125975,
+      "support": 36.0
+    },
+    "weighted avg": {
+      "precision": 0.9523809523809523,
+      "recall": 0.9444444444444444,
+      "f1-score": 0.9453734671125977,
+      "support": 36.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      11,
+      0,
+      1
+    ],
+    [
+      0,
+      11,
+      1
+    ],
+    [
+      0,
+      0,
+      12
+    ]
+  ],
+  "test_batch_pipeline_ms_per_image": 66.112397222216,
+  "evaluation_device": "cpu",
+  "seed": 23
+}
