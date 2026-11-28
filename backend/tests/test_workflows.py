@@ -80,6 +80,38 @@ def test_support_follow_review_and_audit(client, login):
     assert client.get("/api/issues/demo-01/history", headers=citizen).json()[0]["new_status"] == "Resolved"
 
 
+def test_users_share_a_new_neighborhood_but_reports_stay_in_their_area(client, login):
+    location = {"name": "Test neighborhood", "latitude": 12.97542, "longitude": 77.58937}
+    url = "/api/neighborhoods"
+    assert client.post(url, json=location).status_code == 401
+    creator, other_user = login(), login()
+    assert client.post(url, headers=creator, json={**location, "longitude": 180}).status_code == 422
+    result = client.post(url, headers=creator, json=location)
+    assert result.status_code == 201, result.text
+    created = result.json()
+    ident = created["id"]
+    shared = client.get(url, headers=other_user).json()
+    assert {hood["id"] for hood in shared} == {HOOD, ident}
+    lat = sum(vertex[0] for vertex in created["boundary"]) / 4
+    lng = sum(vertex[1] for vertex in created["boundary"]) / 4
+    assert (round(lat, 6), round(lng, 6)) == (12.975, 77.589)
+    health = client.get(f"{url}/{ident}/health", headers=other_user).json()
+    zone_id, = health["zones"]
+    assert health["history"][0]["score"] == 100
+
+    analysis = client.post("/api/reports/analyze", headers=other_user, files=photo()).json()
+    report = {"neighborhood_id": ident, "category": "Road Damage", "description": OBSERVED,
+              "title": "Test report", "original_description": OBSERVED, "severity": "High",
+              "analysis_id": analysis["analysis_id"], "location_approved": True}
+    assert client.post("/api/reports", headers=other_user, json={**report, **POINT}).status_code == 422
+    saved = client.post("/api/reports", headers=other_user, json={**report, "latitude": lat, "longitude": lng})
+    assert saved.status_code == 201, saved.text
+    new_issues = client.get("/api/issues", headers=creator, params={"neighborhood_id": ident}).json()
+    assert [(issue["id"], issue["zone_id"]) for issue in new_issues] == [(saved.json()["issue_id"], zone_id)]
+    demo_issues = client.get("/api/issues", headers=creator, params={"neighborhood_id": HOOD}).json()
+    assert all(issue["id"] != saved.json()["issue_id"] for issue in demo_issues)
+
+
 def test_health_simulation_budget_and_private_saves(client, login):
     citizen, reviewer = login(), login("reviewer")
     health_url = f"/api/neighborhoods/{HOOD}/health"

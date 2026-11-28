@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
+import { Fragment, lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   BrowserRouter,
@@ -49,6 +49,7 @@ import { Portal } from './context'
 import { Home } from './Dashboard'
 import { Login, MyReports, Notifications, Profile } from './Account'
 import { IssueBrowser, IssueDetail } from './Issues'
+import NeighborhoodSetup from './NeighborhoodSetup'
 import ReportPage from './Report'
 import { Planner, Simulator } from './Simulation'
 import { Empty, Failure, Loading } from './ui'
@@ -107,7 +108,9 @@ function App() {
   const [account, setAccount] = useState<Account | null>(null)
   const [ready, setReady] = useState(false)
   const [sessionError, setSessionError] = useState<unknown>()
-  const [selected, setSelected] = useState('')
+  const [selected, setSelected] = useState(
+    () => localStorage.getItem('civic-neighborhood') || '',
+  )
   const [menuOpen, setMenuOpen] = useState(false)
   const [collapsed, setCollapsed] = useState(false)
   const [dark, setDark] = useState(
@@ -121,8 +124,9 @@ function App() {
     queryKey: ['config'],
     queryFn: () => api<Config>('/config'),
   })
+  const neighborhoodKey = ['neighborhoods', account?.id]
   const hoods = useQuery({
-    queryKey: ['neighborhoods', account?.id],
+    queryKey: neighborhoodKey,
     queryFn: () => api<Neighborhood[]>('/neighborhoods'),
     enabled: !!account,
   })
@@ -132,7 +136,9 @@ function App() {
     enabled: !!account,
   })
   const neighborhood =
-    hoods.data?.find((h) => h.id === selected) || hoods.data?.[0] || null
+    hoods.data?.find((h) => h.id === selected) ||
+    hoods.data?.find((h) => h.id === 'nava-nagar') ||
+    hoods.data?.[0] || null
   const municipal =
     location.pathname.startsWith('/municipal') ||
     (location.pathname === '/profile' && account?.role === 'reviewer')
@@ -185,7 +191,21 @@ function App() {
     setToken('')
     setAccount(null)
     setSelected('')
+    localStorage.removeItem('civic-neighborhood')
     qc.removeQueries({ predicate: (q) => q.queryKey[0] !== 'config' })
+  }
+  function chooseNeighborhood(id: string) {
+    setSelected(id)
+    localStorage.setItem('civic-neighborhood', id)
+  }
+  async function selectCreatedNeighborhood(created: Neighborhood) {
+    await qc.cancelQueries({ queryKey: neighborhoodKey, exact: true })
+    qc.setQueryData<Neighborhood[]>(neighborhoodKey, (previous = []) =>
+      [...previous.filter((hood) => hood.id !== created.id), created]
+        .sort((a, b) => a.name.localeCompare(b.name)),
+    )
+    chooseNeighborhood(created.id)
+    void qc.invalidateQueries({ queryKey: neighborhoodKey, exact: true })
   }
   async function demoReviewer() {
     try {
@@ -252,7 +272,9 @@ function App() {
         <Empty>No neighborhood has been configured.</Empty>
       )
     ) : (
-      component
+      <Fragment key={requiresHood ? neighborhood?.id : undefined}>
+        {component}
+      </Fragment>
     )
   return (
     <Portal.Provider
@@ -261,7 +283,7 @@ function App() {
         config: currentConfig,
         neighborhood,
         neighborhoods: hoods.data || [],
-        choose: setSelected,
+        choose: chooseNeighborhood,
         refresh: async () => {
           await qc.invalidateQueries({
             predicate: (q) =>
@@ -299,12 +321,19 @@ function App() {
             <MapPin size={17} />
           </span>
           <div>
-            <label htmlFor="neighborhood">NEIGHBORHOOD</label>
+            <div className="workspace-heading">
+              <label htmlFor="neighborhood">NEIGHBORHOOD</label>
+              {account && (
+                <Link to="/neighborhoods/new" aria-label="Add a neighborhood">
+                  Add
+                </Link>
+              )}
+            </div>
             <select
               id="neighborhood"
               aria-label="Select neighborhood"
               value={neighborhood?.id || ''}
-              onChange={(e) => setSelected(e.target.value)}
+              onChange={(e) => chooseNeighborhood(e.target.value)}
             >
               {!neighborhood && (
                 <option value="">No neighborhood selected</option>
@@ -422,7 +451,15 @@ function App() {
           {sessionError !== undefined && <Failure error={sessionError} />}
           <Suspense fallback={<Loading />}>
             <Routes>
-              <Route path="/" element={<Home />} />
+              <Route path="/" element={<Home key={neighborhood?.id} />} />
+              <Route
+                path="/neighborhoods/new"
+                element={allowed(
+                  <NeighborhoodSetup onCreated={selectCreatedNeighborhood} />,
+                  false,
+                  false,
+                )}
+              />
               <Route path="/login" element={<Login onLogin={setAccount} />} />
               <Route
                 path="/register"

@@ -22,9 +22,9 @@ from .local_ml import warm_encoder
 from .security import DUMMY_PASSWORD, password_hash, valid_password
 from .db import (AnalysisJob, Base, Credential, Evidence, Follow, History, Issue, Neighborhood, Notification, Profile,
                  Report, Scenario, Session, Snapshot, Support, Zone, engine, now, settings, uid)
-from .schemas import (Budget, Category, ComplaintInput, Login, Registration, DuplicateInput, ProfileUpdate, ReportInput,
+from .schemas import (Budget, Category, ComplaintInput, Login, NeighborhoodInput, Registration, DuplicateInput, ProfileUpdate, ReportInput,
                       Review, Run, Save, Severity, Status, Update)
-from .seed import seed
+from .seed import rectangle, seed
 
 signer = URLSafeTimedSerializer(settings.demo_signing_key or token_hex(32), salt="civicsense-session")
 limits = defaultdict(deque)
@@ -270,6 +270,21 @@ def delete_profile(db: Db, user: User):
 @app.get("/api/neighborhoods", response_model=list[out.NeighborhoodResult])
 def neighborhoods(db: Db, _user: User):
     return [row(n) for n in db.scalars(select(Neighborhood).order_by(Neighborhood.name))]
+
+
+@app.post("/api/neighborhoods", response_model=out.NeighborhoodResult, status_code=201)
+def create_neighborhood(data: NeighborhoodInput, db: Db, user: User):
+    rate(f"neighborhood:{user.id}", 10)
+    lat, lng = round(data.latitude, 3), round(data.longitude, 3)
+    boundary = rectangle(lat - .007, lng - .009, lat + .007, lng + .009)
+    ident = uid()
+    neighborhood = Neighborhood(id=ident, name=data.name, boundary=boundary, description="User-defined neighborhood")
+    db.add(neighborhood)
+    db.flush()
+    db.add(Zone(id=uid(), neighborhood_id=ident, name="Neighborhood area", boundary=boundary))
+    snapshot(db, ident)
+    db.commit()
+    return row(neighborhood)
 
 
 @app.get("/api/neighborhoods/{ident}", response_model=out.NeighborhoodResult)

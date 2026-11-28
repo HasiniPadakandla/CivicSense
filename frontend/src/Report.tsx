@@ -27,6 +27,7 @@ import {
 } from './api'
 import { usePortal } from './context'
 import { centerFor, useNeighborhoodData } from './Dashboard'
+import { currentPoint } from './location'
 import NeighborhoodMap from './Map'
 import { Failure, Heading, NoticeBox, StatusPill } from './ui'
 
@@ -143,20 +144,7 @@ export default function ReportPage() {
   }
   const locate = () =>
     action('locate', async () => {
-      if (!navigator.geolocation)
-        throw new Error('Geolocation is unavailable. Place a pin on the map.')
-      const position = await new Promise<GeolocationPosition>(
-        (resolve, reject) =>
-          navigator.geolocation.getCurrentPosition(
-            resolve,
-            () =>
-              reject(
-                new Error('Location access failed. Place a pin on the map.'),
-              ),
-            { timeout: 9000 },
-          ),
-      )
-      acceptPoint([position.coords.latitude, position.coords.longitude])
+      acceptPoint(await currentPoint())
     })
   const generate = handleSubmit((fields) =>
     action('draft', async () => {

@@ -159,3 +159,42 @@ test('a local account can register and sign back in offline', async ({
   await page.getByRole('button', { name: 'Sign in', exact: true }).click()
   await expect(page.getByText('Nava Resident', { exact: true })).toBeVisible()
 })
+
+test('a citizen creates and switches neighborhoods using a chosen location', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['geolocation'])
+  await context.setGeolocation({ latitude: 12.97542, longitude: 77.58937 })
+  await page.goto('/login', { waitUntil: 'domcontentloaded' })
+  await page.getByRole('button', { name: 'Enter citizen demo' }).click()
+  const selector = page.getByRole('combobox', { name: 'Select neighborhood' })
+  await expect(selector.locator('option:checked')).toHaveText('Nava Nagar')
+  await page.getByRole('link', { name: 'Add a neighborhood' }).click()
+  await page.getByLabel('Neighborhood name').fill('Test neighborhood')
+  await page.getByRole('button', { name: 'Use my location' }).click()
+  await expect(page.getByLabel('Latitude')).toHaveValue('12.975')
+  await expect(page.getByLabel('Longitude')).toHaveValue('77.589')
+  const save = page.getByRole('button', { name: 'Save and select neighborhood' })
+  await page.route('**/api/neighborhoods', async (route) => {
+    if (route.request().method() === 'POST') {
+      await route.fulfill({ status: 405, json: { detail: 'Method Not Allowed' } })
+    } else {
+      await route.fallback()
+    }
+  })
+  await save.click()
+  await expect(page.getByRole('alert')).toContainText('Restart CivicSense')
+  await expect(page.getByLabel('Neighborhood name')).toHaveValue('Test neighborhood')
+  await page.unroute('**/api/neighborhoods')
+  await save.click()
+  await expect(page.getByRole('heading', { name: 'Test neighborhood' })).toBeVisible()
+  await page.reload()
+  await expect(selector.locator('option:checked')).toHaveText('Test neighborhood')
+  await expect(page.getByRole('heading', { name: 'Test neighborhood' })).toBeVisible()
+  await selector.selectOption({ label: 'Nava Nagar' })
+  await expect(page.getByRole('heading', { name: 'Nava Nagar' })).toBeVisible()
+  await selector.selectOption({ label: 'Test neighborhood' })
+  await page.getByRole('link', { name: 'Report an Issue' }).click()
+  await expect(page.getByText(/Click the map to place a pin within Test neighborhood/)).toBeVisible()
+})

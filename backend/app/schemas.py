@@ -78,6 +78,12 @@ class ComplaintInput(Input):
     access_blocked: bool = False
 
 
+class NeighborhoodInput(Input):
+    name: str = Field(min_length=2, max_length=100)
+    latitude: Coordinate = Field(ge=-85, le=85)
+    longitude: Coordinate = Field(ge=-179.99, le=179.99)
+
+
 class DuplicateInput(Input):
     neighborhood_id: str
     category: Category

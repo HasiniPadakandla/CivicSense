@@ -1,4 +1,4 @@
-# CivicSense AI v1.0.0
+# CivicSense AI runnable release
 
 The runnable ZIP contains source, a prebuilt frontend, the civic photo model and a synthetic demonstration dataset. Python 3.12 is recommended. Dependencies require an initial download. The app then runs locally with no API key.
 
@@ -20,6 +20,8 @@ Set-Location backend
 ```
 
 Open [the local CivicSense demo](http://127.0.0.1:8000). Choose **Report an Issue → Use synthetic example → Analyze photograph**. For the municipal workflow, follow the [demo guide](DEMO_GUIDE.md).
+
+To try a different area, choose **Add** beside **Neighborhood** in the sidebar. The [offline setup guide](OFFLINE_SETUP.md) explains how to choose and share a location.
 
 ## Linux
 

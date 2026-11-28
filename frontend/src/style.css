@@ -158,6 +158,17 @@ label :is(input, select, textarea) {
 .workspace label {
   margin: 0;
 }
+.workspace-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.workspace-heading a {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: underline;
+}
 .workspace-icon {
   display: grid;
   place-items: center;

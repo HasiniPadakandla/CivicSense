@@ -6,7 +6,7 @@ CivicSense AI is an offline civic intelligence and neighborhood digital twin. It
 
 ## Run the local demo
 
-The [runnable release](RELEASE.md) includes a prebuilt frontend and a trained photo classifier. For a source checkout, follow the steps below.
+The [runnable release](https://github.com/HasiniPadakandla/CivicSense/releases/latest) includes a prebuilt frontend and a trained photo classifier. See the [release setup instructions](RELEASE.md) or follow the source checkout steps below.
 
 Python 3.11+ and Node.js 22+ are required for setup. From the project root in PowerShell, install the base packages once.
 
@@ -27,6 +27,7 @@ Open [CivicSense AI](http://127.0.0.1:8000). The default demo seeds 28 fictional
 
 ## Offline features
 
+- Add and select a neighborhood using a map pin, coordinates, or browser geolocation. Signed-in users on the same installation can select the area and submit reports within its boundary.
 - Report photos and move a map pin or enter coordinates. Review a locally generated English, Telugu or Hindi complaint.
 - Compare nearby reports using distance, category, time and semantic similarity if a local encoder is installed. Keyword matching is the default fallback.
 - View an offline GeoJSON street layout, issue markers, zone scores and DBSCAN hotspots.
@@ -37,7 +38,7 @@ The core app has no API key requirement. The local MobileNetV3 checkpoint sugges
 
 ## Documentation
 
-- [Codex lifecycle evidence](CODEX_EVIDENCE.md) and [agent guidance](AGENTS.md)
+- [Development notes](DEVELOPMENT.md) and [repository guidance](AGENTS.md)
 - [Offline setup and model installation](OFFLINE_SETUP.md)
 - [Demo guide](DEMO_GUIDE.md)
 - [Architecture](ARCHITECTURE.md), [database schema](DATABASE_SCHEMA.md) and [API routes](API_DOCUMENTATION.md)
