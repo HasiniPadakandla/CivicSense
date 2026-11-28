@@ -2,7 +2,7 @@
 
 **Sense the problems. Simulate the solutions. Transform communities.**
 
-CivicSense AI is an offline civic intelligence and neighborhood digital twin for the GeeksforGeeks × OpenAI Codex Workshop and Project Prize Pool. It links nearby citizen reports to the same physical issue, maps distinct issue hotspots, and models how different repair choices affect neighborhood health and an illustrative budget.
+CivicSense AI is an offline civic intelligence and neighborhood digital twin. It links nearby citizen reports to the same physical issue, maps distinct issue hotspots, and models how different repair choices affect neighborhood health and an illustrative budget.
 
 ## Run the local demo
 
