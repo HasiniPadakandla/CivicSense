@@ -34,6 +34,8 @@ The release path is a downloadable package with source, a prebuilt frontend, the
 
 The GitHub Actions workflow provisions dependencies, runs local classifier and backend tests, builds the frontend and runs component and browser tests. It is configured for pushes, pull requests and manual runs. Local verification is recorded above. [Workflow source](.github/workflows/ci.yml)
 
+The first Ubuntu run exposed shell expansion of the Vitest exclusion pattern. Quoting the pattern keeps component tests separate from Playwright tests across shells. [Initial hosted check](https://github.com/HasiniPadakandla/CivicSense/actions/runs/46122385880)
+
 ## Capabilities and models
 
 - **Codex** was used for workspace inspection and edits, shell and API diagnostics, implementation, CPU training and evaluation, test debugging, automated browser control, and release preparation. The exact Codex model ID for the development sessions was unavailable in the session record.
